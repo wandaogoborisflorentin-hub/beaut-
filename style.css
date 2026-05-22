@@ -1,0 +1,122 @@
+:root {
+    --primary-color: #2563eb;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-dark: #0f172a;
+    --border-color: #e2e8f0;
+    --menu-bg: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+body { background-color: var(--bg-main); color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+
+/* 1. EN-TÊTE : Titres à gauche, LOGO À DROITE (Exigence Section 6.2) */
+.site-header {
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--border-color);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+.header-titles h1 { font-size: 1.6rem; color: var(--primary-color); }
+.header-titles p { font-size: 0.9rem; color: #64748b; margin-top: 2px; }
+
+.header-logo img {
+    display: block;
+    object-fit: contain;
+}
+
+/* 2. DISPOSITION CONFORME À LA MAQUETTE OFFICIELLE (PAGE 7) */
+.site-container { 
+    display: flex; 
+    flex: 1; 
+}
+
+/* Menu de navigation vertical fixé à GAUCHE */
+.site-navigation { 
+    width: 250px; 
+    background-color: var(--menu-bg); 
+    padding: 30px 15px; 
+    border-right: 1px solid var(--border-color);
+}
+.vertical-menu { display: flex; flex-direction: column; gap: 8px; }
+.menu-item { color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 500; transition: all 0.2s; }
+.menu-item:hover { background-color: #1e293b; color: #ffffff; }
+
+/* Zone de contenu à DROITE */
+.site-content { 
+    flex: 1; 
+    padding: 40px; 
+}
+
+/* 3. DESIGN DES COMPOSANTS GRAPHISME */
+.page-card { background: var(--bg-card); padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.page-card h2 { margin-bottom: 5px; font-size: 1.3rem; border-left: 4px solid var(--primary-color); padding-left: 10px; }
+.section-subtitle { font-size: 0.85rem; color: #64748b; margin-bottom: 20px; }
+
+/* Formulaire */
+.styled-form { display: flex; flex-direction: column; gap: 15px; max-width: 600px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-weight: 600; font-size: 0.9rem; }
+.form-group input { padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.95rem; outline: none; }
+.form-group input:focus { border-color: var(--primary-color); }
+.btn-submit { background-color: #10b981; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+.btn-submit:hover { background-color: #059669; }
+
+/* Tableau */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 15px; border: 1px solid var(--border-color); }
+.data-table th, .data-table td { padding: 12px 15px; text-align: left; }
+.data-table th { background-color: #f8fafc; color: #64748b; font-weight: 600; }
+.actions-cell { display: flex; gap: 8px; }
+.btn-action { text-decoration: none; font-size: 0.8rem; padding: 5px 10px; border-radius: 4px; font-weight: 600; }
+.edit-btn { background-color: #fef3c7; color: #d97706; }
+.delete-btn { background-color: #fee2e2; color: #dc2626; }
+
+.total-box { margin-top: 25px; padding: 20px; background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; }
+.total-text { font-size: 1.15rem; font-weight: bold; color: #1e40af; margin-top: 5px; }
+
+/* 4. PIED DE PAGE : Signature à gauche, LOGO MINIATURE À DROITE */
+.site-footer { 
+    background-color: var(--bg-card); 
+    border-top: 1px solid var(--border-color); 
+    padding: 15px 40px; 
+}
+.footer-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.site-footer p { font-size: 0.85rem; color: #94a3b8; }
+
+.footer-mini-logo img {
+    display: block;
+    object-fit: contain;
+}
+
+.alert { padding: 12px; border-radius: 6px; margin-bottom: 15px; font-weight: 500; }
+.alert.success { background-color: #d1fae5; color: #065f46; }
+.alert.error { background-color: #fee2e2; color: #991b1b; }
+.intro-text { color: #475569; line-height: 1.5; margin-bottom: 20px; }
+.features-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.feature-box, .contact-card { padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; }
+.feature-box h3, .contact-card h4 { color: var(--primary-color); margin-bottom: 5px; font-size: 1.05rem; }
+/* Style de la ligne en cours de modification */
+.row-editing {
+    background-color: #fef3c7 !important;
+    border: 2px solid #f59e0b;
+}
+
+/* Encadré du bloc de modification */
+.edit-form-container {
+    border: 2px solid #f59e0b;
+    background-color: #ffffff;
+    margin-top: 30px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
